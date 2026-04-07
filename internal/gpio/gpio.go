@@ -23,6 +23,11 @@ type RelayController struct {
 func NewRelayController(pinNumber int) (*RelayController, error) {
 	c := &RelayController{pin: pinNumber}
 
+	// Configure pin as output
+	if err := pinctrl(pinNumber, "op"); err != nil {
+		return nil, fmt.Errorf("gpio set output: %w", err)
+	}
+
 	// Start with relay off (power on to modem)
 	if err := c.Low(); err != nil {
 		return nil, fmt.Errorf("gpio set low: %w", err)

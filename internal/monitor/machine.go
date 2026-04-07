@@ -136,7 +136,9 @@ func (sm *StateMachine) runResetting(ctx context.Context) {
 	select {
 	case <-ctx.Done():
 		// Restore power on shutdown
-		sm.gpio.Low()
+		if err := sm.gpio.Low(); err != nil {
+			log.Printf("gpio low error: %v", err)
+		}
 		return
 	case <-time.After(sm.config.ResetDuration):
 	}
